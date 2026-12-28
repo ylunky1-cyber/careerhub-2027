@@ -1,0 +1,449 @@
+{
+  "schemaVersion": "1.6.0",
+  "description": "CareerHub 2027 신입·인턴 전용 자동 공고 수집 설정 (사람인 exp_cd=1 · 원티드 years=0 · 경력 전용 자동 차단 · 11개 세부 회사 유형 · 21개 실연동 소스)",
+  "sources": [
+    {
+      "id": "src-smu-official",
+      "name": "상명대학교 · 공식 채용 게시판",
+      "organization": "상명대학교",
+      "category": "대학교·교육",
+      "defaultCompanyType": "대학교·교육",
+      "type": "univ_board",
+      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do",
+      "selectors": {
+        "linkPattern": "mode=view&articleNo=",
+        "_comment": "상명대학교(서울·천안) 공식 채용 게시판 직접 연동",
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-knu-official",
+      "name": "국립공주대학교 · 공식 채용소식",
+      "organization": "국립공주대학교",
+      "category": "대학교·교육",
+      "defaultCompanyType": "대학교·교육",
+      "type": "univ_board",
+      "url": "https://www.kongju.ac.kr/KNU/16917/subview.do",
+      "selectors": {
+        "linkPattern": "artclView.do",
+        "_comment": "국립공주대학교(천안·공주·예산) 공식 채용소식 게시판 직접 연동",
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-bu-official",
+      "name": "백석대학교 · 공식 대학채용공지",
+      "organization": "백석대학교",
+      "category": "대학교·교육",
+      "defaultCompanyType": "대학교·교육",
+      "type": "univ_board",
+      "url": "https://www.bu.ac.kr/web/7980/subview.do",
+      "selectors": {
+        "linkPattern": "artclView.do",
+        "_comment": "백석대학교(천안) 공식 대학채용공지 게시판 직접 연동",
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-alio-public",
+      "name": "잡알리오 · 공기업·공공기관 신입·인턴 (1~3페이지)",
+      "organization": "공공기관(잡알리오)",
+      "category": "공공기관",
+      "defaultCompanyType": "공공기관",
+      "type": "alio",
+      "url": "https://job.alio.go.kr/recruit.do",
+      "pages": 3,
+      "selectors": {
+        "_comment": "공공기관 채용정보포털 잡알리오 1~3페이지 다중 수집 (경력 전용 자동 차단)",
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-public",
+      "name": "사람인 · 공사·공기업·공공기관 신입 (public)",
+      "organization": "사람인",
+      "category": "공공기관",
+      "defaultCompanyType": "공공기관",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%ED%96%89%EC%A0%95&company_type=public&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-major",
+      "name": "사람인 · 대기업 신입·인턴 (scale001)",
+      "organization": "사람인",
+      "category": "대기업",
+      "defaultCompanyType": "대기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EA%B2%BD%EC%98%81%EC%A7%80%EC%9B%90+%EC%8B%A0%EC%9E%85&company_type=scale001&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-mid",
+      "name": "사람인 · 중견기업 신입·인턴 (scale003)",
+      "organization": "사람인",
+      "category": "중견기업",
+      "defaultCompanyType": "중견기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EA%B2%BD%EC%98%81%EC%A7%80%EC%9B%90+%EC%8B%A0%EC%9E%85&company_type=scale003&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-foreign",
+      "name": "사람인 · 외국계기업 신입·인턴 (foreign)",
+      "organization": "사람인",
+      "category": "외국계기업",
+      "defaultCompanyType": "외국계기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%8B%A0%EC%9E%85&company_type=foreign&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-finance",
+      "name": "사람인 · 금융기관 신입·인턴 (banking-organ)",
+      "organization": "사람인",
+      "category": "금융기관",
+      "defaultCompanyType": "금융기관",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%8B%A0%EC%9E%85&company_type=banking-organ&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-hidden",
+      "name": "사람인 · 강소기업 신입·인턴",
+      "organization": "사람인",
+      "category": "강소기업",
+      "defaultCompanyType": "강소기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EA%B0%95%EC%86%8C%EA%B8%B0%EC%97%85+%EC%8B%A0%EC%9E%85&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-startup",
+      "name": "사람인 · 스타트업 신입·인턴 (scale005)",
+      "organization": "사람인",
+      "category": "스타트업/벤처",
+      "defaultCompanyType": "스타트업/벤처",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%8B%A0%EC%9E%85&company_type=scale005&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-intern",
+      "name": "사람인 · 채용형·일반 인턴 모집",
+      "organization": "사람인",
+      "category": "중소기업",
+      "defaultCompanyType": "",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%9D%B8%ED%84%B4&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-nonprofit",
+      "name": "사람인 · 비영리·협회·재단 신입 행정 (nonprofit)",
+      "organization": "사람인",
+      "category": "비영리·협회·의료",
+      "defaultCompanyType": "비영리·협회·의료",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%ED%96%89%EC%A0%95&company_type=nonprofit&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-univ",
+      "name": "사람인 · 대학 행정직원/교직원 신입",
+      "organization": "사람인",
+      "category": "대학교·교육",
+      "defaultCompanyType": "",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%8C%80%ED%95%99+%ED%96%89%EC%A0%95%EC%A7%81%EC%9B%90&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-ga",
+      "name": "사람인 · 경영지원/총무 신입",
+      "organization": "사람인",
+      "category": "중소기업",
+      "defaultCompanyType": "중소기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EA%B2%BD%EC%98%81%EC%A7%80%EC%9B%90+%EC%B4%9D%EB%AC%B4+%EC%8B%A0%EC%9E%85&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-sales",
+      "name": "사람인 · 영업관리 신입",
+      "organization": "사람인",
+      "category": "중소기업",
+      "defaultCompanyType": "중소기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EC%98%81%EC%97%85%EA%B4%80%EB%A6%AC+%EC%8B%A0%EC%9E%85&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-saramin-mkt",
+      "name": "사람인 · 마케팅 신입",
+      "organization": "사람인",
+      "category": "중소기업",
+      "defaultCompanyType": "중소기업",
+      "type": "saramin",
+      "url": "https://www.saramin.co.kr/zf_user/search/recruit?searchType=search&searchword=%EB%A7%88%EC%BC%80%ED%8C%85+%EC%8B%A0%EC%9E%85&exp_cd=1&recruitSort=reg_dt",
+      "selectors": {
+        "item": "div.item_recruit",
+        "title": "h2.job_tit a",
+        "link": "h2.job_tit a",
+        "company": "strong.corp_name a",
+        "date": "span.date"
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-wanted-mkt",
+      "name": "원티드 · 마케팅·광고 신입 (0년차)",
+      "organization": "원티드",
+      "category": "스타트업/벤처",
+      "defaultCompanyType": "스타트업/벤처",
+      "type": "wanted",
+      "url": "https://www.wanted.co.kr/api/v4/jobs?country=kr&limit=20&years=0&job_sort=job.latest_order&tag_type_ids=523",
+      "selectors": {
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-wanted-biz",
+      "name": "원티드 · 경영·비즈니스 신입 (0년차)",
+      "organization": "원티드",
+      "category": "스타트업/벤처",
+      "defaultCompanyType": "스타트업/벤처",
+      "type": "wanted",
+      "url": "https://www.wanted.co.kr/api/v4/jobs?country=kr&limit=20&years=0&job_sort=job.latest_order&tag_type_ids=507",
+      "selectors": {
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-wanted-sales",
+      "name": "원티드 · 영업·영업관리 신입 (0년차)",
+      "organization": "원티드",
+      "category": "스타트업/벤처",
+      "defaultCompanyType": "스타트업/벤처",
+      "type": "wanted",
+      "url": "https://www.wanted.co.kr/api/v4/jobs?country=kr&limit=20&years=0&job_sort=job.latest_order&tag_type_ids=530",
+      "selectors": {
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    },
+    {
+      "id": "src-jinhakpro-univ",
+      "name": "진학프로 · 대학 채용공고",
+      "organization": "진학프로",
+      "category": "대학교·교육",
+      "defaultCompanyType": "대학교·교육",
+      "type": "jinhakpro",
+      "url": "https://www.jinhakpro.com/",
+      "selectors": {
+        "item": "",
+        "title": "",
+        "link": "",
+        "date": ""
+      },
+      "enabled": true
+    }
+  ],
+  "filters": {
+    "includeRegions": [
+      "천안",
+      "아산",
+      "충남",
+      "충북",
+      "대전",
+      "세종",
+      "충청",
+      "서울",
+      "경기",
+      "인천",
+      "수도권",
+      "판교",
+      "성남",
+      "수원",
+      "용인",
+      "평택",
+      "화성"
+    ],
+    "includeKeywords": [
+      "교직원",
+      "행정",
+      "교학",
+      "경영지원",
+      "총무",
+      "마케팅",
+      "영업관리",
+      "사무",
+      "공기업",
+      "공공기관",
+      "일반행정",
+      "인사",
+      "기획",
+      "홍보",
+      "사업지원",
+      "업무지원",
+      "무기계약",
+      "전담인력",
+      "인턴"
+    ],
+    "excludeKeywords": [
+      "교수",
+      "전임교원",
+      "비전임교원",
+      "강사",
+      "조교",
+      "박사",
+      "일본어 필수",
+      "일본어 능통",
+      "일본어 특화",
+      "경력직",
+      "경력사원",
+      "경력 채용",
+      "경력채용",
+      "경력 모집",
+      "경력모집",
+      "과장급",
+      "차장급",
+      "부장급",
+      "팀장급",
+      "실장급",
+      "총무이사",
+      "사무국장",
+      "책임급",
+      "선임급",
+      "수석급",
+      "시니어",
+      "운전원",
+      "환경미화",
+      "경비원",
+      "간호사",
+      "방사선사",
+      "합격자",
+      "합격 발표"
+    ],
+    "languageKeywords": [
+      "토익",
+      "TOEIC",
+      "토스",
+      "OPIc",
+      "오픽",
+      "어학성적",
+      "영어성적"
+    ]
+  }
+}

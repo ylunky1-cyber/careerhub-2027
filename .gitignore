@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Local personal autosave backup
+data/autosave_backup.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
